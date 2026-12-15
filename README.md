@@ -1,162 +1,134 @@
-# EventLink Web Application
+# EventLink
 
-Smart In-Person Networking and Relationship CRM powered by Google Gemini API.
-Built with React, TypeScript, Vite, and Tailwind CSS in a Playful Memphis Neo-Brutalism design system.
+**Turn every handshake into a lasting relationship, so the people you meet at events stay part of your journey long after the event ends.**
+
+Built for **iQOO Builders Cup – India Edition** and Play Store release.
+
+![EventLink Hero Banner](docs/images/eventlink-hero.jpg)
 
 ---
 
 ## Overview
 
-EventLink is an event-driven, privacy-first mobile and web companion designed to solve the breakdown of in-person networking at hackathons, conferences, and summits. It eliminates manual data entry, physical business card loss, and post-event relationship decay through multimodal capture, semantic search, and an actionable follow-up pipeline.
+Students, founders, developers, and professionals meet dozens of people at hackathons, conferences, and summits—yet days later, names are forgotten, paper business cards are lost, and meaningful conversations fade away.
 
-All user contacts, event logs, and card images are stored strictly on-device in browser local storage. Cloud calls to the Gemini API operate statelessly as ephemeral processing pipelines with zero persistent cloud tracking.
+**EventLink** solves post-event relationship decay through hands-free phone sensor capture, on-device AI, cloud sync, and instant sharing—designed in a frosted-glass pastel bento interface with Open Sans typography and zero visual clutter.
+
+<p align="center">
+  <img src="docs/images/eventlink-logo.jpg" alt="EventLink Official App Icon" width="180" />
+</p>
+
+---
+
+## App Showcase
+
+![EventLink Key Screens](docs/images/eventlink-features.jpg)
 
 ---
 
 ## Core Capabilities
 
-### 1. Mandatory User Registration and Digital Profile
-* First-time users register their digital profile (Name, Role, Company, Phone, LinkedIn URL, and Bio) before accessing the dashboard.
-* Creates a dynamic, shareable peer-to-peer business card accessible from the header at any time.
+### 1. Hands-Free Voice Capture & On-Device Parsing
+* Tap the microphone and speak naturally for 5 seconds (for example: *"Met Hari from DeepTech Labs, AI engineer building LLMs, phone 9876543210"*).
+* Automatically extracts **Name**, **Role / Designation**, **Company**, **Phone Number**, **Skills**, and **Conversation Notes** directly into form fields.
+* Powered by the Groq backend (`POST /api/ai/parse`) with an instant on-device NLP parser fallback (`LocalContactParser.kt` / `localContactParser.ts`) for offline venues.
 
-### 2. Context-First Event Spaces
-* Organize contacts by where you actually met them.
-* Create dedicated event containers (such as Google Buildathon 2026) with dates, venues, and attendee counters.
-* Built-in deduplication prevents creating duplicate event titles.
+### 2. Business Card OCR Scanner (Camera-to-Form)
+* Built with **Google ML Kit Text Recognition** (`BusinessCardOcrHelper.kt`).
+* Snap or pick a photo of a paper business card to automatically extract **Name**, **Role**, **Company**, **Email**, and **Phone Number** straight into the contact form.
 
-### 3. Gemini Voice Auto-Scribing (with On-Device Fallback)
-* Tap the microphone and speak naturally for 5 seconds (for example: "Met Hari from DeepTech Labs, an AI engineer building LLMs, phone 9876543210").
-* Gemini 1.5 Flash extracts the person's Name, Role, Company, Phone Number, Skills, and Contextual Notes directly into form fields with zero manual typing.
-* Features a built-in offline NLP parser fallback so voice entry never fails even during network disruptions or API quota limits.
+### 3. LinkedIn & EventLink QR Exchange
+* **LinkedIn QR Scanner**: Scans any attendee's LinkedIn QR code using ML Kit Barcode Scanning (`QrCodeScannerHelper`) and populates their profile URL immediately.
+* **Unique EventLink QR Code**: Every user has a dedicated QR code inside **My Profile** (`DigitalCardScreen.kt`) encoding their profile so another EventLink user can scan and add them directly.
 
-### 4. Direct LinkedIn QR Code Camera Scanner
-* While adding a contact or editing your profile, tap "Scan LinkedIn QR".
-* Utilizes the device camera to scan another attendee's LinkedIn profile QR code or upload an image of a QR code, automatically extracting and populating the profile URL.
+### 4. Custom Digital Business Cards & Shareable PNGs
+* Separate from the EventLink QR scanner, users can create custom, Instagram-bio-style **Digital Business Cards** containing their Name, Role, Company, Bio, Phone, and LinkedIn.
+* Includes 4 curated visual themes (**Frosted Coral**, **Midnight Slate**, **Lavender Mist**, **Warm Sunset**), a **Custom Digital Link** (`https://eventlink.app/u/<handle>`), and **1-tap PNG image export** (`FileProvider`) to share directly over WhatsApp, Instagram, Email, or any platform.
 
-### 5. Conversational Semantic Search Engine
-* Query your network using everyday natural language (for example: "Who knows about LLMs?", "Find Flutter developers", or "Did I meet a chef?").
-* Gemini and the built-in multi-domain knowledge graph reason conceptually across attendee notes, matching Dart experts when searching for Flutter, or food entrepreneurs when searching for culinary specialists.
-* Operates with instant local semantic fallback to guarantee search always delivers results.
+![EventLink Digital Card Themes](docs/images/eventlink-card-themes.jpg)
 
-### 6. Inbound vs. Outbound Relationship Pipeline (Anti-Decay CRM)
-* Inbound Column: Tracks active, reciprocal relationships you frequently interact with post-event.
-* Outbound Column: Flags dormant or neglected contacts who have had zero recent touchpoints.
-* AI Re-engagement Pitch: Click "AI Pitch" on any outbound contact to have Gemini synthesize original conversation notes into a personalized 2-sentence message ready for WhatsApp or LinkedIn.
+### 5. Conversational Context-Aware Search
+* Query your network in everyday natural language (for example: *"Who knows about LLMs?"* or *"Did I meet a Flutter developer?"*).
+* Understands conceptual relationships across your saved notes and returns a **clean, conversational paragraph answer** with the person's name, role, context, and contact details.
 
-### 7. Peer-to-Peer QR Profile Beam
-* Display your personal digital business card as an encrypted, scannable QR code.
-* Use the built-in attendee scanner to scan another EventLink user's screen and instantly import their profile.
+### 6. Storytelling LinkedIn Post Generator
+* Tap **Generate LinkedIn Content** inside any event (`POST /api/ai/linkedin-post`) to turn your event description and the people you met into a genuine, human-written storytelling recap—complete with a **People to Tag** list for `@mentioning` connections on LinkedIn.
 
-### 8. One-Tap Actions
-* WhatsApp Direct: Launches WhatsApp chats with pre-filled event follow-up templates.
-* Phone Dialer: One-tap cellular dialing via telephone protocols.
-* LinkedIn: Direct links to verified profiles.
-* Card Photo Preview: Attaches visual photos of paper business cards for permanent memory recall.
+### 7. Relationship Pipeline & Duplicate Prevention
+* **Inbound (Active Connections)** vs. **Outbound (Needs Follow-Up)** tracking highlights dormant contacts who need a quick check-in.
+* Strict duplicate prevention ensures no duplicate accounts (by email or normalized phone), duplicate events, or duplicate contacts within an event.
 
-### 9. Duplicate Prevention
-* Real-time validation prevents adding the same person twice to an event or creating duplicate event hubs.
-
-### 10. Data Sovereignty and 100% Local Storage
-* Zero cloud database tracking. All contacts, card images, and event rosters persist exclusively in the browser's encrypted local storage.
-* Includes full JSON backup export and restore capabilities in the Settings menu.
+### 8. Cloud Account Sync & Offline-First Persistence
+* Integrated **Firebase Authentication** (Email/Password & Sign Out / Switch Account inside **My Profile**) and **Cloud Firestore** offline persistence so user contacts survive app uninstalls and work seamlessly without venue Wi-Fi.
 
 ---
 
-## Technology Stack
+## Repository Architecture
 
-* Frontend Framework: React 18, TypeScript, Vite
-* Styling: Tailwind CSS (Custom Memphis Neo-Brutalism theme tokens: 3px solid black borders, 4px zero-blur hard shadows, cream canvas, sunshine yellow, and brand purple accents)
-* Icons: Lucide React (Clean vector iconography, zero emojis)
-* Vision & QR Processing: html5-qrcode, qrcode
-* Voice Recognition: Web Speech API (SpeechRecognition / webkitSpeechRecognition)
-* Generative AI Engine: Google Gemini API (Gemini 1.5 Flash, Gemini 2.0 Flash) with on-device NLP fallback engines
-
----
-
-## Local Development Setup
-
-```bash
-# 1. Navigate to the project directory
-cd eventlink-web
-
-# 2. Install dependencies
-pnpm install
-# or: npm install
-
-# 3. Start local development server
-pnpm run dev
-# or: npm run dev
+```text
+EventLink/
+├── android/                        # Native Android App (Kotlin + Jetpack Compose + Material 3)
+│   ├── app/src/main/java/com/eventlink/
+│   │   ├── network/                # Groq Backend Proxy Client (GeminiService.kt) & Location Search
+│   │   ├── repository/             # Event & Contact persistence (EventLinkRepository.kt)
+│   │   ├── ui/screens/             # EventList, EventDetail, AddPerson, DigitalCard, AiExpertSearch
+│   │   ├── ui/theme/               # Frosted-Glass Pastel Bento Colors, Shapes & Open Sans Font
+│   │   └── util/                   # ML Kit Business Card OCR, Local NLP Parser & Semantic Search
+│   └── app/src/main/res/font/      # Bundled Open Sans TTF fonts
+├── server/                         # Play Store-Safe Node.js Backend Proxy
+│   └── index.js                    # Groq multi-key rotation (/api/ai/*) & Scrypt Auth (/api/auth/*)
+├── src/                            # Companion Web App & Automated Test Suite (54 Vitest tests)
+├── api/                            # Vercel Serverless Auth Handlers
+├── docs/images/                    # App showcases, logo, and card theme assets
+└── .github/workflows/ci.yml        # Automated GitHub Actions CI (TypeScript, Vitest, Coverage, Build)
 ```
 
-Open your browser at:
-`http://localhost:3000`
+---
+
+## Tech Stack
+
+* **Android App**: Kotlin, Jetpack Compose, Material 3, Navigation Compose, Open Sans Typography, Google ML Kit (`barcode-scanning`, `text-recognition`), ZXing (`core`), FileProvider PNG sharing.
+* **Cloud & Auth**: Firebase Authentication, Cloud Firestore (offline-first sync), Node.js Scrypt Auth Backend.
+* **AI Engine**: Groq Cloud API (`openai/gpt-oss-120b`, `openai/gpt-oss-20b`, `qwen/qwen3.8-27b`) routed through `server/index.js` with automatic multi-key rotation and zero API keys bundled inside the APK.
+* **Companion Web & QA**: React 18, TypeScript, Vite, Tailwind CSS, Vitest, React Testing Library, Happy-DOM, GitHub Actions CI.
 
 ---
 
-## Deploying to Vercel
+## Setup & Running Locally
 
-EventLink Web is configured for deployment on Vercel:
+### 1. Start the Play Store-Safe Groq Backend Proxy
+```bash
+# Install dependencies
+pnpm install
 
-1. Push your repository to GitHub:
+# Configure server-side Groq API key(s) in .env (never committed to Git)
+cp .env.example .env
+# Edit .env and set GROQ_API_KEY / GROQ_API_KEYS
+
+# Start the backend server on port 5000
+pnpm server
+```
+
+### 2. Run the Android App
+1. Open `android/` in **Android Studio**.
+2. Place your Firebase `google-services.json` inside `android/app/` (see `android/app/google-services.json.example`).
+3. Run on an Android Emulator (automatically connects to `http://10.0.2.2:5000`) or build the APK:
    ```bash
-   git remote add origin https://github.com/YOUR_USERNAME/eventlink-web.git
-   git branch -M main
-   git push -u origin main
+   cd android
+   ./gradlew assembleDebug
    ```
 
-2. Open Vercel (https://vercel.com) and click "Add New Project".
-3. Import your `eventlink-web` repository.
-4. Vercel automatically detects the Vite build preset:
-   * Build Command: `npm run build`
-   * Output Directory: `dist`
-5. (Optional) In Project Settings under Environment Variables, add:
-   * `VITE_GEMINI_API_KEY`: Your Google Gemini API Key.
-   * Note: Users can also input their own Gemini API key directly in the web app's Settings modal.
-6. Click Deploy.
-
----
-
-## Gemini API Configuration
-
-To configure your Google Gemini API key:
-1. Click the Settings icon in the top right header.
-2. Enter your API key (starts with AIzaSy...).
-3. Click "Save Key". The key is saved exclusively in your browser's local storage and used directly for real-time inference.
-
----
-
-## Automated Testing & Quality Assurance
-
-EventLink includes an enterprise-grade automated test suite powered by Vitest, React Testing Library, and Happy-DOM, ensuring regression-free reliability across all core features.
-
-### Test Suites (53 Automated Tests across 11 Suites):
-
-1. `authService.test.ts`: Verifies user registration, duplicate email/phone prevention, credential verification, and session logout.
-2. `localContactParser.test.ts`: Validates natural conversational voice note extraction, multi-skill parsing, phone number formats (+91 and 10-digit), and title case normalization.
-3. `localSemanticSearch.test.ts`: Verifies cross-domain concept bridges (Dart to Flutter, LLMs to AI, Figma to UI/UX, Chef to Culinary) and keyword match scoring.
-4. `storageService.test.ts`: Tests on-device offline persistence, full JSON data export and import, user profile registration, and duplicate prevention for events and contacts.
-5. `geminiService.test.ts`: Tests Gemini API integration, custom API key storage, and zero-latency graceful fallback to local NLP engines when offline.
-6. `ContactCard.test.tsx`: Tests rendering of contact data, communication links, relationship toggles (Inbound vs. Outbound), and contact deletion.
-7. `PipelineTab.test.tsx`: Validates lead pipeline rendering, dormant contact tracking, and 1-tap AI pitch generation.
-8. `SemanticSearchTab.test.tsx`: Verifies search bar queries, natural language sample pills, and result rendering.
-9. `RegistrationModal.test.tsx`: Tests attendee onboarding form validation, required field checks, and local profile creation.
-10. `AddEventModal.test.tsx`: Tests event space creation, required validation, and duplicate event prevention.
-11. `AddContactModal.test.tsx`: Tests connection capture, tag parsing, inbound/outbound categorisation, and duplicate contact prevention.
-
-### Running Tests Locally:
-
+### 3. Run Automated Tests & Companion Web Build
 ```bash
-# Run all automated tests
+# TypeScript check
+pnpm exec tsc --noEmit
+
+# Run all 54 unit & component tests across 11 suites
 pnpm test
 
-# Run tests in interactive watch mode
-pnpm run test:watch
-
-# Generate full code coverage report
+# Generate coverage report
 pnpm run test:coverage
+
+# Verify production build
+pnpm run build
 ```
-
-### Continuous Integration (CI/CD):
-
-Automated GitHub Actions workflow configured in `.github/workflows/ci.yml` verifies TypeScript type safety, runs all unit tests, generates coverage reports, and tests production builds on every push and pull request.
-
