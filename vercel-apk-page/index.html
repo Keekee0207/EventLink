@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EventLink — Download Android App (APK)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FFFDF8;
+      --ink: #111111;
+      --coral: #F47C5D;
+      --yellow: #FFE600;
+      --mint: #6EE7B7;
+      --lavender: #B2ABDE;
+      --card: #FFFFFF;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Open Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      background-image: radial-gradient(#d8d3c8 1px, transparent 1px);
+      background-size: 22px 22px;
+      color: var(--ink);
+      line-height: 1.55;
+      padding: 24px 16px 64px;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    .neo-card {
+      background: var(--card);
+      border: 3px solid var(--ink);
+      box-shadow: 6px 6px 0 var(--ink);
+      border-radius: 18px;
+      padding: 28px;
+    }
+
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 24px;
+      padding: 12px 18px;
+      background: var(--yellow);
+      border: 3px solid var(--ink);
+      box-shadow: 4px 4px 0 var(--ink);
+      border-radius: 14px;
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .pill {
+      display: inline-block;
+      background: var(--ink);
+      color: var(--bg);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 28px;
+      align-items: center;
+      margin-bottom: 28px;
+    }
+
+    @media (max-width: 760px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .brand-logo {
+      width: 72px;
+      height: 72px;
+      border-radius: 16px;
+      border: 3px solid var(--ink);
+      box-shadow: 4px 4px 0 var(--ink);
+      object-fit: cover;
+      background: #fff;
+    }
+
+    h1 {
+      font-size: clamp(2.2rem, 5vw, 3.2rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+    }
+
+    .tagline {
+      margin: 14px 0 22px;
+      font-size: 1.08rem;
+      font-weight: 600;
+      background: #FFF3B0;
+      border: 2px solid var(--ink);
+      padding: 12px 16px;
+      border-radius: 12px;
+    }
+
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background: var(--coral);
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 1rem;
+      padding: 14px 24px;
+      border: 3px solid var(--ink);
+      border-radius: 14px;
+      box-shadow: 5px 5px 0 var(--ink);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 7px 7px 0 var(--ink);
+    }
+
+    .btn-primary:active {
+      transform: translate(3px, 3px);
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+
+    .btn-secondary {
+      display: inline-block;
+      background: var(--card);
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 14px 20px;
+      border: 3px solid var(--ink);
+      border-radius: 14px;
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+
+    .apk-box {
+      background: var(--lavender);
+      border: 3px solid var(--ink);
+      box-shadow: 6px 6px 0 var(--ink);
+      border-radius: 18px;
+      padding: 22px;
+    }
+
+    .apk-box h2 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .apk-meta {
+      list-style: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      display: grid;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .apk-meta li {
+      background: var(--bg);
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      padding: 8px 12px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+
+    @media (max-width: 800px) {
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .feature-card {
+      background: var(--card);
+      border: 3px solid var(--ink);
+      box-shadow: 5px 5px 0 var(--ink);
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    .feature-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 4px 10px;
+      border: 2px solid var(--ink);
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+
+    .tag-mint { background: var(--mint); }
+    .tag-yellow { background: var(--yellow); }
+    .tag-coral { background: var(--coral); }
+
+    .feature-card h3 {
+      font-size: 1.1rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .feature-card p {
+      font-size: 0.92rem;
+      color: #262626;
+    }
+
+    .steps-card {
+      background: var(--mint);
+      border: 3px solid var(--ink);
+      box-shadow: 6px 6px 0 var(--ink);
+      border-radius: 18px;
+      padding: 24px 28px;
+      margin-bottom: 28px;
+    }
+
+    .steps-card h2 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .steps-list {
+      padding-left: 20px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      display: grid;
+      gap: 6px;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-bar">
+      <span>EventLink — Smart Event Networking App</span>
+      <span class="pill">Team TRIVIA | iQOO Builders Cup – India Edition</span>
+    </div>
+
+    <section class="neo-card hero">
+      <div>
+        <div class="brand-row">
+          <img src="./eventlink-logo.jpg" alt="EventLink Logo" class="brand-logo" />
+          <div>
+            <h1>EventLink</h1>
+            <div style="font-size: 0.92rem; font-weight: 700; color: #444;">
+              Open Innovation Track  |  Native Android App
+            </div>
+          </div>
+        </div>
+
+        <p class="tagline">
+          Turn every handshake into a lasting relationship, so the people you meet at events stay part of your journey long after the event ends.
+        </p>
+
+        <div class="cta-group">
+          <a href="https://github.com/Keekee0207/EventLink/releases/download/v1.0_on_publish/app-debug.apk" class="btn-primary">
+            Download Android APK (v1.0)
+          </a>
+          <a href="https://github.com/Keekee0207/EventLink" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+            View GitHub Repository
+          </a>
+        </div>
+      </div>
+
+      <aside class="apk-box">
+        <h2>App Release Details</h2>
+        <ul class="apk-meta">
+          <li>Platform: Android 7.0+ (APK)</li>
+          <li>Package: com.EventLink</li>
+          <li>File Size: ~79 MB (Debug Test Build)</li>
+          <li>Status: Play Store Release Coming Soon</li>
+        </ul>
+        <a href="https://github.com/Keekee0207/EventLink/releases/download/v1.0_on_publish/app-debug.apk" class="btn-primary" style="width: 100%; text-align: center; background: var(--yellow);">
+          Install APK Now
+        </a>
+      </aside>
+    </section>
+
+    <section class="grid-3">
+      <div class="feature-card">
+        <span class="feature-tag tag-coral">Voice + On-Device AI</span>
+        <h3>5-Second Voice Capture</h3>
+        <p>
+          Speak naturally after meeting someone and EventLink automatically extracts their name, role, company, skills, phone number, and conversation notes—even offline.
+        </p>
+      </div>
+
+      <div class="feature-card">
+        <span class="feature-tag tag-yellow">Camera + ML Kit OCR</span>
+        <h3>QR & Business Card Scan</h3>
+        <p>
+          Scan LinkedIn QR codes, share your unique EventLink QR code, or snap a paper business card to lift Name, Role, Company, Email, and Phone straight into your contacts.
+        </p>
+      </div>
+
+      <div class="feature-card">
+        <span class="feature-tag tag-mint">Recall + Cloud Sync</span>
+        <h3>Smart Search & Storytelling</h3>
+        <p>
+          Ask plain-English questions to recall anyone you met, track follow-ups, generate storytelling LinkedIn posts, and keep everything synced with Firebase.
+        </p>
+      </div>
+    </section>
+
+    <section class="steps-card">
+      <h2>How to Test the APK on Your Android Phone</h2>
+      <ol class="steps-list">
+        <li>Tap <strong>Download Android APK (v1.0)</strong> above to save <code>EventLink.apk</code> to your phone.</li>
+        <li>Open the downloaded file from your Notifications or Downloads folder.</li>
+        <li>If prompted, allow <strong>Install from unknown sources</strong> for your browser or file manager.</li>
+        <li>Open <strong>EventLink</strong>, create your first Event Space, try Voice / Card OCR capture, and explore Smart Search.</li>
+      </ol>
+    </section>
+
+    <footer>
+      Built by Team TRIVIA (Keerthana, Thiruchelvam, Kaushik Babu)  |  Open Innovation
+    </footer>
+  </div>
+</body>
+</html>
